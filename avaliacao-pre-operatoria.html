@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação Cardiológica Pré-Operatória</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f2340;--navy2:#1a3a6b;--blue:#2563eb;--bsoft:#dbeafe;
+  --g:#15803d;--gsoft:#dcfce7;--a:#d97706;--asoft:#fef3c7;--adark:#78350f;
+  --r:#dc2626;--rsoft:#fee2e2;--rdark:#7f1d1d;
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;
+  --s400:#94a3b8;--s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;
+  --rad:12px;--sh:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shm:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05)
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--s100);color:var(--s800);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.app-hdr{background:linear-gradient(145deg,var(--navy) 0%,var(--navy2) 55%,#1e4fad 100%);padding:20px 16px 18px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.app-hdr::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 70'%3E%3Cpath d='M0,35 L60,35 L75,12 L90,58 L110,25 L130,45 L150,35 L500,35' fill='none' stroke='rgba(255,255,255,0.13)' stroke-width='2.5'/%3E%3C/svg%3E") center/cover no-repeat;opacity:.7}
+.app-hdr>*{position:relative}
+.app-hdr .ico{font-size:2rem;line-height:1;margin-bottom:5px}
+.app-hdr h1{font-size:1.1rem;font-weight:700;margin-bottom:2px}
+.app-hdr .sub{font-size:0.74rem;opacity:.8;letter-spacing:.04em;text-transform:uppercase}
+
+/* PROGRESS */
+.prg-wrap{background:#fff;border-bottom:1px solid var(--s200);padding:10px 16px 12px;position:sticky;top:0;z-index:100}
+.prg-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.prg-name{font-size:0.77rem;font-weight:700;color:var(--navy2)}
+.prg-ct{font-size:0.73rem;color:var(--s400);font-weight:600}
+.prg-track{height:5px;background:var(--s200);border-radius:3px;overflow:hidden}
+.prg-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--blue));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+
+/* CONTENT */
+.content{max-width:660px;margin:0 auto;padding:18px 14px 130px}
+
+/* STEPS */
+.step{display:none}.step.active{display:block;animation:fu .28s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--rad);box-shadow:var(--shm);margin-bottom:14px;overflow:hidden}
+.ch{padding:15px 20px 12px;border-bottom:1px solid var(--s100)}
+.ch .ci{font-size:1.35rem;display:block;margin-bottom:4px}
+.ch h2{font-size:.98rem;font-weight:700;color:var(--navy);margin-bottom:2px;letter-spacing:-.01em}
+.ch .cs{font-size:0.77rem;color:var(--s500);line-height:1.4}
+.cb{padding:16px 20px}
+
+/* FORM */
+.fld{margin-bottom:12px}.fld:last-child{margin-bottom:0}
+.fld>label{display:block;font-size:.72rem;font-weight:700;color:var(--s500);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.fi,.fs{width:100%;padding:9px 11px;border:1.5px solid var(--s200);border-radius:8px;font-size:.88rem;color:var(--s800);background:#fff;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+.fs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2394a3b8' d='M4.5 6l3.5 4 3.5-4z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:30px}
+.fi:focus,.fs:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.11)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+@media(max-width:420px){.g2,.g3{grid-template-columns:1fr}}
+
+/* OPTIONS */
+.opt{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--s200);border-radius:9px;cursor:pointer;transition:border-color .14s,background .14s;user-select:none;margin-bottom:7px}
+.opt:last-child{margin-bottom:0}.opt:hover{border-color:var(--blue);background:#f8faff}
+.opt.sel,.opt.chk{border-color:var(--navy2);background:var(--bsoft)}
+.opt.dchk{border-color:var(--r);background:var(--rsoft)}
+.om{width:19px;height:19px;flex-shrink:0;border:2px solid var(--s300);transition:all .14s;display:flex;align-items:center;justify-content:center;margin-top:1px;font-size:10px;color:transparent}
+.om.rd{border-radius:50%}.om.sq{border-radius:4px}
+.opt.sel .om,.opt.chk .om{border-color:var(--navy2);background:var(--navy2);color:#fff}
+.opt.dchk .om{border-color:var(--r);background:var(--r);color:#fff}
+.ot{font-weight:600;font-size:.86rem;color:var(--s800)}
+.os{font-size:.75rem;color:var(--s500);margin-top:2px;line-height:1.4}
+
+/* SECTION LABEL */
+.slbl{font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--s400);margin:14px 0 8px;display:flex;align-items:center;gap:7px}
+.slbl::before,.slbl::after{content:'';flex:1;height:1px;background:var(--s100)}
+
+/* INLINE DETAILS */
+.idet{display:none;background:var(--s50);border-radius:9px;padding:12px;margin-top:8px}
+.idet.open{display:block}
+
+/* ALERTS */
+.al{border-radius:8px;padding:10px 12px;font-size:.8rem;margin:9px 0;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.al-icon{flex-shrink:0;font-size:.9rem;margin-top:1px}
+.al-info{background:var(--bsoft);border:1px solid #bfdbfe;color:#1e3a8a}
+.al-ok{background:var(--gsoft);border:1px solid #bbf7d0;color:#14532d}
+.al-warn{background:var(--asoft);border:1px solid #fde68a;color:var(--adark)}
+.al-err{background:var(--rsoft);border:1px solid #fecaca;color:var(--rdark)}
+
+/* RCRI BOX */
+.rcri-box{text-align:center;padding:16px;background:var(--s50);border-radius:10px;margin-top:13px;border:1px solid var(--s200)}
+.rcri-n{font-size:3.5rem;font-weight:800;line-height:1;color:var(--navy)}
+.rcri-d{font-size:1.1rem;color:var(--s400)}
+.rcri-lbl{font-size:.77rem;color:var(--s500);margin-top:2px}
+.rcri-risk{font-size:.83rem;font-weight:700;margin-top:7px;padding:3px 14px;border-radius:20px;display:inline-block}
+
+/* NAV */
+.nav-sh{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--s200);z-index:200}
+.nav-in{max-width:660px;margin:0 auto;padding:11px 14px;display:flex;gap:9px}
+.btn{padding:12px 18px;border-radius:9px;font-size:.88rem;font-weight:600;border:none;cursor:pointer;transition:all .14s;flex:1}
+.btn-p{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+.btn-p:hover{opacity:.92;transform:translateY(-1px)}.btn-p:active{transform:translateY(0)}
+.btn-s{background:var(--s100);color:var(--s700)}.btn-s:hover{background:var(--s200)}
+
+/* RESULTS SCREEN */
+.rb{border-radius:var(--rad);padding:26px 20px 22px;text-align:center;margin-bottom:13px;color:#fff;position:relative;overflow:hidden}
+.rb::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Ccircle cx='360' cy='20' r='90' fill='rgba(255,255,255,0.06)'/%3E%3Ccircle cx='30' cy='100' r='65' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E")}
+.rb>*{position:relative}
+.rb .ri{font-size:2.6rem;line-height:1;margin-bottom:8px}
+.rb h2{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.rb p{font-size:.81rem;opacity:.9;line-height:1.5}
+.rb-g{background:linear-gradient(135deg,#14532d,#16a34a)}
+.rb-a{background:linear-gradient(135deg,#78350f,#d97706)}
+.rb-r{background:linear-gradient(135deg,#7f1d1d,#ef4444)}
+.rb-p{background:linear-gradient(135deg,#312e81,#6d28d9)}
+
+.rs{background:#fff;border-radius:var(--rad);box-shadow:var(--sh);padding:14px 17px;margin-bottom:11px}
+.rst{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy2);padding-bottom:8px;border-bottom:1px solid var(--s100);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ri2{display:flex;gap:8px;font-size:.83rem;line-height:1.5;margin-bottom:7px;align-items:flex-start}
+.ri2:last-child{margin-bottom:0}
+.rd2{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:7px}
+.rd-r{background:var(--r)}.rd-g{background:var(--g)}.rd-a{background:var(--a)}
+.tag{display:inline-block;font-size:.69rem;font-weight:700;padding:2px 8px;border-radius:20px}
+.tg{background:var(--gsoft);color:#14532d}.ta{background:var(--asoft);color:var(--adark)}
+.tr{background:var(--rsoft);color:var(--rdark)}.tb{background:var(--bsoft);color:#1e40af}
+
+/* WELCOME GRID */
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.wi{background:var(--s50);border-radius:10px;padding:12px;border:1px solid var(--s100)}
+.wi .wii{font-size:1.25rem;margin-bottom:4px}
+.wi .wit{font-size:.79rem;font-weight:700;color:var(--navy);margin-bottom:2px}
+.wi .wid{font-size:.73rem;color:var(--s500);line-height:1.35}
+@media(max-width:380px){.wg{grid-template-columns:1fr}}
+
+/* COMORBID GRID */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:420px){.cg{grid-template-columns:1fr}}
+.cg .opt{margin-bottom:0;padding:9px 11px}
+.cg .ot{font-size:.8rem}
+
+/* MED GRID */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:420px){.mg{grid-template-columns:1fr}}
+.mg .opt{margin-bottom:0;padding:9px 11px}
+.mg .ot{font-size:.8rem}.mg .os{font-size:.72rem}
+
+.print-btn-main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;margin-top:10px;transition:opacity .15s}
+.print-btn-main:hover{opacity:.9}
+
+/* ===================== PRINT ===================== */
+@media screen{.ponly{display:none!important}}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .app-hdr,.prg-wrap,.nav-sh,.content,.print-btn-main{display:none!important}
+  .ponly{display:block!important}
+  body{background:#fff;font-size:10.5pt;color:#000;font-family:'Times New Roman',serif}
+  @page{margin:16mm 18mm 20mm}
+
+  .pdoc{max-width:100%;color:#000}
+
+  .p-hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5pt solid #0f2340;padding-bottom:10pt;margin-bottom:14pt;gap:20pt}
+  .p-hdr-l .ph-t{font-size:13pt;font-weight:bold;color:#0f2340;letter-spacing:-.02em}
+  .p-hdr-l .ph-s{font-size:7.5pt;color:#475569;text-transform:uppercase;letter-spacing:.05em;margin-top:2pt}
+  .p-hdr-r{text-align:right;font-size:8pt;color:#475569;line-height:1.6;flex-shrink:0}
+
+  .p-title{background:#0f2340;color:#fff;padding:7pt 12pt;border-radius:5pt;text-align:center;margin-bottom:13pt}
+  .p-title h1{font-size:12pt;font-weight:bold;letter-spacing:.02em}
+  .p-title p{font-size:7.5pt;opacity:.85;margin-top:2pt}
+
+  .pbox{border:1pt solid #cbd5e1;border-radius:5pt;margin-bottom:11pt;overflow:hidden;page-break-inside:avoid}
+  .pbox-h{background:#f1f5f9;padding:4pt 9pt;font-size:7.5pt;font-weight:bold;text-transform:uppercase;letter-spacing:.06em;color:#334155;border-bottom:1pt solid #e2e8f0}
+  .pbox-b{padding:7pt 9pt}
+
+  .pr{display:flex;gap:16pt;margin-bottom:4pt;font-size:9.5pt}
+  .prl{font-weight:bold;width:110pt;flex-shrink:0;color:#334155;font-size:8.5pt}
+  .prv{color:#0f172a}
+
+  .rsk-badge{display:inline-block;padding:4pt 12pt;border-radius:3pt;font-size:10.5pt;font-weight:bold;letter-spacing:.02em;margin:5pt 0}
+  .rsk-g{background:#dcfce7;color:#14532d;border:1pt solid #bbf7d0}
+  .rsk-a{background:#fef3c7;color:#78350f;border:1pt solid #fde68a}
+  .rsk-r{background:#fee2e2;color:#7f1d1d;border:1pt solid #fecaca}
+  .rsk-p{background:#ede9fe;color:#312e81;border:1pt solid #ddd6fe}
+
+  .psec{margin-bottom:11pt;page-break-inside:avoid}
+  .psec-t{font-size:9pt;font-weight:bold;color:#0f2340;border-bottom:1pt solid #0f2340;padding-bottom:2pt;margin-bottom:5pt;text-transform:uppercase;letter-spacing:.04em}
+  .pitem{display:flex;gap:6pt;font-size:9pt;margin-bottom:4pt;align-items:flex-start;line-height:1.45}
+  .pb{flex-shrink:0;font-weight:bold;color:#0f2340}
+
+  .panest{border:1.5pt solid #0f2340;border-radius:4pt;padding:8pt 11pt;margin-bottom:11pt;page-break-inside:avoid}
+  .panest h3{font-size:10pt;font-weight:bold;color:#0f2340;text-align:center;border-bottom:1pt solid #e2e8f0;padding-bottom:4pt;margin-bottom:7pt;text-transform:uppercase;letter-spacing:.04em}
+
+  .pa{padding:4pt 8pt;border-radius:3pt;font-size:8.5pt;margin:4pt 0;border:1pt solid;line-height:1.4}
+  .pa-r{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
+  .pa-a{background:#fef3c7;border-color:#fde68a;color:#78350f}
+  .pa-g{background:#dcfce7;border-color:#bbf7d0;color:#14532d}
+  .pa-b{background:#dbeafe;border-color:#bfdbfe;color:#1e3a8a}
+
+  .pg2{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-bottom:10pt}
+
+  .psig{display:flex;justify-content:space-between;gap:20pt;margin-top:22pt;padding-top:9pt;border-top:1pt solid #cbd5e1;page-break-inside:avoid}
+  .psig-b{flex:1;text-align:center}
+  .psig-l{border-top:1pt solid #0f2340;margin:0 14pt;margin-top:28pt}
+  .psig-t{font-size:8pt;color:#334155;margin-top:3pt;line-height:1.5}
+
+  .pfooter{margin-top:10pt;padding-top:7pt;border-top:1pt solid #e2e8f0;font-size:7pt;color:#64748b;text-align:center;line-height:1.45}
+}
+</style>
+</head>
+<body>
+
+<header class="app-hdr">
+  <div class="ico">🫀</div>
+  <h1>Avaliação Cardiológica Pré-Operatória</h1>
+  <div class="sub">Cirurgia Não Cardíaca · ACC/AHA 2022 · ESC 2022</div>
+</header>
+
+<div class="prg-wrap">
+  <div class="prg-meta">
+    <span class="prg-name" id="prgName">Início</span>
+    <span class="prg-ct" id="prgCt">0 / 7</span>
+  </div>
+  <div class="prg-track"><div class="prg-fill" id="prgFill" style="width:0%"></div></div>
+</div>
+
+<main class="content">
+
+<!-- STEP 0: WELCOME -->
+<div class="step active" id="step-0">
+  <div class="card"><div class="cb">
+    <div style="text-align:center;margin-bottom:13px">
+      <div style="font-size:2.8rem">🫀</div>
+      <h2 style="font-size:1.05rem;font-weight:700;color:var(--navy);margin:7px 0 4px">Risco Cardíaco em Cirurgia Não Cardíaca</h2>
+      <p style="font-size:.79rem;color:var(--s500);line-height:1.45">Avaliação estruturada baseada nas diretrizes ACC/AHA 2022 e ESC 2022 com laudo imprimível para o anestesiologista</p>
+    </div>
+    <div class="wg">
+      <div class="wi"><div class="wii">🔬</div><div class="wit">Algoritmo Validado</div><div class="wid">Passo a passo das diretrizes internacionais mais recentes</div></div>
+      <div class="wi"><div class="wii">📊</div><div class="wit">RCRI Integrado</div><div class="wid">Cálculo automático do Revised Cardiac Risk Index</div></div>
+      <div class="wi"><div class="wii">💊</div><div class="wit">Gestão Farmacológica</div><div class="wid">Antiagregantes, anticoagulantes, betabloqueadores</div></div>
+      <div class="wi"><div class="wii">🖨️</div><div class="wit">Laudo Imprimível</div><div class="wid">Orientações completas para o anestesiologista</div></div>
+    </div>
+    <div class="al al-info" style="margin-top:12px"><span class="al-icon">ℹ️</span><span>Ferramenta auxiliar à decisão clínica. O julgamento médico individualizado sempre prevalece.</span></div>
+  </div></div>
+</div>
+
+<!-- STEP 1: PATIENT -->
+<div class="step" id="step-1">
+  <div class="card">
+    <div class="ch"><span class="ci">👤</span><h2>Dados do Paciente</h2><div class="cs">Identificação para o laudo imprimível</div></div>
+    <div class="cb">
+      <div class="fld"><label>Nome completo do paciente</label><input type="text" class="fi" id="ptName" placeholder="Ex: Maria Silva Santos"></div>
+      <div class="g3">
+        <div class="fld"><label>Idade (anos)</label><input type="number" class="fi" id="ptAge" min="18" max="120" placeholder="72"></div>
+        <div class="fld"><label>Sexo</label><select class="fs" id="ptSex"><option value="">—</option><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+        <div class="fld"><label>Prontuário / RG</label><input type="text" class="fi" id="ptId" placeholder="Opcional"></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label>Cirurgião responsável</label><input type="text" class="fi" id="ptSurgeon" placeholder="Dr(a). "></div>
+        <div class="fld"><label>Data prevista da cirurgia</label><input type="date" class="fi" id="ptSurgDate"></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label>Cardiologista responsável</label><input type="text" class="fi" id="ptCardio" placeholder="Dr(a). "></div>
+        <div class="fld"><label>CRM / RQE</label><input type="text" class="fi" id="ptCRM" placeholder="Ex: CRM-SC 8218 / RQE 9444"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2: EMERGENCY -->
+<div class="step" id="step-2">
+  <div class="card">
+    <div class="ch"><span class="ci">🚨</span><h2>Urgência / Emergência Cirúrgica</h2><div class="cs">Etapa 1 do algoritmo perioperatório — ACC/AHA 2022</div></div>
+    <div class="cb">
+      <div class="al al-warn"><span class="al-icon">⚠️</span><span><strong>Emergência cirúrgica:</strong> risco imediato de morte ou perda de membro se não operado em horas (ex: trauma vascular, ruptura de aorta, isquemia aguda de membro, abdome agudo grave).</span></div>
+      <div id="grp-em">
+        <div class="opt" onclick="pickR('em','yes',this)"><div class="om rd">✓</div><div><div class="ot">🚨 Sim — Emergência cirúrgica</div><div class="os">Não há tempo para avaliação cardiológica completa. Proceder com monitorização perioperatória.</div></div></div>
+        <div class="opt" onclick="pickR('em','no',this)"><div class="om rd">✓</div><div><div class="ot">✅ Não — Cirurgia eletiva ou urgente (não emergência)</div><div class="os">Há tempo para avaliação cardiológica pré-operatória estruturada.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3: ACTIVE CONDITIONS -->
+<div class="step" id="step-3">
+  <div class="card">
+    <div class="ch"><span class="ci">❤️‍🩹</span><h2>Condições Cardíacas Ativas</h2><div class="cs">Etapa 2 — Condições que requerem avaliação e estabilização antes de cirurgia eletiva (ACC/AHA 2022)</div></div>
+    <div class="cb">
+      <div id="grp-cond">
+        <div class="opt" onclick="togCond('c_acs',this)"><div class="om sq">✓</div><div><div class="ot">🔴 Síndrome Coronariana Aguda Instável</div><div class="os">Angina instável ou IAM (STEMI/NSTEMI) nos últimos 30 dias</div></div></div>
+        <div class="opt" onclick="togCond('c_mi60',this)"><div class="om sq">✓</div><div><div class="ot">🟡 IAM Recente (30–60 dias)</div><div class="os">Infarto há 1–2 meses sem isquemia ativa atual</div></div></div>
+        <div class="opt" onclick="togCond('c_hf',this)"><div class="om sq">✓</div><div><div class="ot">🔴 Insuficiência Cardíaca Descompensada</div><div class="os">CF IV NYHA, ou IC classe III/IV nova ou piorada recentemente</div></div></div>
+        <div class="opt" onclick="togCond('c_arr',this)"><div class="om sq">✓</div><div><div class="ot">🔴 Arritmia Significativa</div><div class="os">BAV 2º Mobitz II ou 3º grau · TSV com FC >100 bpm não controlada · TV sintomática · Bradiarritmia com indicação de MP</div></div></div>
+        <div class="opt" onclick="togCond('c_vlv',this)"><div class="om sq">✓</div><div><div class="ot">🔴 Doença Valvar Grave Sintomática</div><div class="os">EA grave (gradiente médio >40 mmHg ou AVA <1,0 cm²) · EM grave sintomática (AVA <1,5 cm² com CF ≥II)</div></div></div>
+        <div class="opt" onclick="togCond('c_none',this)" id="opt-none"><div class="om sq">✓</div><div><div class="ot">✅ Nenhuma das condições acima</div><div class="os">Sem condições cardíacas ativas que contraindicam cirurgia eletiva</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4: SURGERY -->
+<div class="step" id="step-4">
+  <div class="card">
+    <div class="ch"><span class="ci">🏥</span><h2>Tipo de Cirurgia e Risco Cirúrgico</h2><div class="cs">Risco estimado de MACE (morte CV, IAM, AVC não fatal) em 30 dias — ACC/AHA 2022 / ESC 2022</div></div>
+    <div class="cb">
+      <div class="fld">
+        <label>Procedimento cirúrgico planejado</label>
+        <select class="fs" id="surgSel" onchange="onSurg()">
+          <option value="">— Selecione o tipo de cirurgia —</option>
+          <optgroup label="🟢 RISCO MUITO BAIXO  (<1%)">
+            <option value="vl_sup">Cirurgia superficial / cutânea / ambulatorial</option>
+            <option value="vl_endo">Endoscopia / Colonoscopia / Broncoscopia</option>
+            <option value="vl_cat">Catarata / Cirurgia oftalmológica</option>
+            <option value="vl_brs">Cirurgia de mama</option>
+            <option value="vl_dnt">Procedimento odontológico / oral</option>
+            <option value="vl_ortm">Ortopedia menor (mão, pé, tornozelo)</option>
+            <option value="vl_tir">Cirurgia de tireoide / paratireoide</option>
+            <option value="vl_cos">Cirurgia cosmética / plástica superficial</option>
+            <option value="vl_ginm">Ginecologia menor (D&C, laparoscopia diagnóstica)</option>
+            <option value="vl_urom">Urologia menor (TUR-P, cistoscopia)</option>
+          </optgroup>
+          <optgroup label="🟡 RISCO BAIXO–INTERMEDIÁRIO  (1–5%)">
+            <option value="in_abd">Cirurgia intraperitoneal (colecistectomia, colectomia, hérnia)</option>
+            <option value="in_tor">Cirurgia intratorácica não cardíaca (lobectomia)</option>
+            <option value="in_ortM">Ortopedia maior (prótese de quadril / joelho, coluna)</option>
+            <option value="in_hn">Cabeça e pescoço (laringectomia, dissecção cervical)</option>
+            <option value="in_car">Endarterectomia de carótida eletiva</option>
+            <option value="in_pro">Prostatectomia radical / cistectomia</option>
+            <option value="in_gin">Cirurgia ginecológica maior (histerectomia total)</option>
+            <option value="in_ren">Nefrectomia / cirurgia renal maior</option>
+            <option value="in_neu">Neurocirurgia (craniotomia eletiva)</option>
+            <option value="in_trr">Transplante renal</option>
+            <option value="in_evr">EVAR — Cirurgia endovascular de aorta eletiva</option>
+          </optgroup>
+          <optgroup label="🔴 RISCO ALTO  (>5%)">
+            <option value="hi_aor">Cirurgia aórtica aberta / vascular maior (open)</option>
+            <option value="hi_prf">Cirurgia vascular periférica (bypass, amputação maior)</option>
+            <option value="hi_cau">Endarterectomia de carótida urgente / emergência</option>
+            <option value="hi_pan">Cirurgia duodenopancreática / Whipple</option>
+            <option value="hi_hep">Hepatectomia / cirurgia hepática maior</option>
+            <option value="hi_eso">Esofagectomia</option>
+            <option value="hi_trl">Transplante hepático / órgão sólido maior</option>
+            <option value="hi_pne">Pneumonectomia</option>
+          </optgroup>
+        </select>
+      </div>
+      <div id="surg-badge"></div>
+      <div class="fld" style="margin-top:11px"><label>Descrição adicional (opcional)</label><input type="text" class="fi" id="surgDet" placeholder="Ex: Colecistectomia videolaparoscópica eletiva"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 5: FUNCTIONAL CAPACITY -->
+<div class="step" id="step-5">
+  <div class="card">
+    <div class="ch"><span class="ci">🏃</span><h2>Capacidade Funcional</h2><div class="cs">Etapa 4 — Boa capacidade (≥4 METs sem sintomas cardíacos) prediz baixo risco perioperatório — ACC/AHA 2022</div></div>
+    <div class="cb">
+      <div id="grp-fc">
+        <div class="opt" onclick="pickR('fc','good',this)"><div class="om rd">✓</div><div><div class="ot">✅ Boa — ≥4 METs (sem sintomas)</div><div class="os">Sobe 1 lance de escada sem parar · Caminha em terreno inclinado · Trabalho doméstico pesado · Jardinagem · Dança · Golfe · Bicicleta</div></div></div>
+        <div class="opt" onclick="pickR('fc','mod',this)"><div class="om rd">✓</div><div><div class="ot">⚠️ Moderada — 2–3 METs</div><div class="os">Cuida de si mesmo · Caminha no plano a ≤5 km/h · Leve trabalho doméstico · Incapaz de subir escadas sem dispneia ou angina</div></div></div>
+        <div class="opt" onclick="pickR('fc','poor',this)"><div class="om rd">✓</div><div><div class="ot">❌ Pobre — <2 METs</div><div class="os">Limitado às atividades básicas · Dispneia ou angina ao mínimo esforço</div></div></div>
+        <div class="opt" onclick="pickR('fc','unk',this)"><div class="om rd">✓</div><div><div class="ot">❓ Desconhecida / Incerta</div><div class="os">Não avaliável pela anamnese (sedentarismo extremo, limitação ortopédica/neurológica, demência, etc.)</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 6: RCRI -->
+<div class="step" id="step-6">
+  <div class="card">
+    <div class="ch"><span class="ci">📊</span><h2>RCRI — Revised Cardiac Risk Index</h2><div class="cs">Lee et al., Circulation 1999. Cada item positivo = 1 ponto. Score total prediz risco de MACE perioperatório.</div></div>
+    <div class="cb">
+      <div id="grp-rcri">
+        <div class="opt" onclick="togRCRI('r_surg',this)" id="opt-rsurg"><div class="om sq">✓</div><div><div class="ot">1. Cirurgia de Alto Risco</div><div class="os">Intratorácica · Intra-abdominal · Vascular suprainguinal</div></div></div>
+        <div class="opt" onclick="togRCRI('r_cad',this)"><div class="om sq">✓</div><div><div class="ot">2. Cardiopatia Isquêmica</div><div class="os">IAM prévio · Ondas Q ao ECG · Angina · Uso de nitratos · Teste isquêmico positivo · Stent coronariano</div></div></div>
+        <div class="opt" onclick="togRCRI('r_hf',this)"><div class="om sq">✓</div><div><div class="ot">3. Insuficiência Cardíaca Congestiva</div><div class="os">ICC prévia ou atual · Dispneia paroxística noturna · Edema pulmonar prévio</div></div></div>
+        <div class="opt" onclick="togRCRI('r_cva',this)"><div class="om sq">✓</div><div><div class="ot">4. Doença Cerebrovascular</div><div class="os">AVC isquêmico prévio · Ataque isquêmico transitório (AIT)</div></div></div>
+        <div class="opt" onclick="togRCRI('r_dm',this)"><div class="om sq">✓</div><div><div class="ot">5. Diabetes Mellitus Insulino-dependente</div><div class="os">Em uso de insulina (qualquer tipo, dose ou via)</div></div></div>
+        <div class="opt" onclick="togRCRI('r_cr',this)"><div class="om sq">✓</div><div><div class="ot">6. Disfunção Renal</div><div class="os">Creatinina pré-operatória >2,0 mg/dL · Paciente em diálise</div></div></div>
+      </div>
+      <div class="rcri-box">
+        <div><span class="rcri-n" id="rcriN">0</span><span class="rcri-d">/6</span></div>
+        <div class="rcri-lbl">pontos RCRI</div>
+        <div id="rcriRisk" class="rcri-risk tg">Risco Muito Baixo (~0,4% MACE)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 7: ADDITIONAL FACTORS -->
+<div class="step" id="step-7">
+  <div class="card">
+    <div class="ch"><span class="ci">🔬</span><h2>Comorbidades, Medicações e Fatores Adicionais</h2><div class="cs">Dados essenciais para o laudo e as orientações ao anestesiologista</div></div>
+    <div class="cb">
+
+      <div class="slbl">Comorbidades</div>
+      <div class="cg" id="grp-co">
+        <div class="opt" onclick="togM('co_has',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Hipertensão arterial</div></div></div>
+        <div class="opt" onclick="togM('co_dm',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Diabetes mellitus</div></div></div>
+        <div class="opt" onclick="togM('co_cad',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">DAC / Angina estável</div></div></div>
+        <div class="opt" onclick="togM('co_hfc',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">IC crônica compensada</div></div></div>
+        <div class="opt" onclick="togM('co_fa',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Fibrilação / flutter atrial</div></div></div>
+        <div class="opt" onclick="togM('co_dap',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Doença arterial periférica</div></div></div>
+        <div class="opt" onclick="togM('co_drc',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Doença renal crônica</div></div></div>
+        <div class="opt" onclick="togM('co_dpoc',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">DPOC / Asma</div></div></div>
+        <div class="opt" onclick="togM('co_avc',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">AVC / AIT prévio</div></div></div>
+        <div class="opt" onclick="togM('co_ob',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Obesidade (IMC ≥30)</div></div></div>
+        <div class="opt" onclick="togM('co_tab',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Tabagismo ativo</div></div></div>
+        <div class="opt" onclick="togM('co_osa',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Apneia obstrutiva do sono</div></div></div>
+        <div class="opt" onclick="togM('co_ani',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Anemia</div></div></div>
+        <div class="opt" onclick="togM('co_mp',this,'co')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Marcapasso / CDI</div></div></div>
+      </div>
+      <div class="fld" style="margin-top:9px"><label>Outras comorbidades / observações</label><input type="text" class="fi" id="otherCo" placeholder="Ex: valvopatia mitral, coagulopatia, hipotireoidismo..."></div>
+
+      <div class="slbl">Intervenção Coronária Percutânea Prévia</div>
+      <div id="grp-st">
+        <div class="opt" onclick="pickR('st','no',this);togDet('stDet',false)"><div class="om rd">✓</div><div><div class="ot">Sem stent coronariano prévio</div></div></div>
+        <div class="opt" onclick="pickR('st','yes',this);togDet('stDet',true)"><div class="om rd">✓</div><div><div class="ot">Possui stent coronariano</div></div></div>
+      </div>
+      <div class="idet" id="stDet">
+        <div class="g2">
+          <div class="fld"><label>Tipo de stent</label>
+            <select class="fs" id="stType"><option value="">Selecione</option><option value="bms">BMS — Metálico (bare-metal)</option><option value="des1">DES 1ª geração (sirolimus, paclitaxel)</option><option value="des2">DES 2ª / 3ª geração (everolimus, zotarolimus)</option></select>
+          </div>
+          <div class="fld"><label>Tempo desde implante</label>
+            <select class="fs" id="stTime"><option value="">Selecione</option><option value="lt4w">< 4 semanas</option><option value="4w3m">4 semanas – 3 meses</option><option value="3m6m">3 – 6 meses</option><option value="6m12">6 – 12 meses</option><option value="gt12">Mais de 12 meses</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="slbl">Revascularização Miocárdica Cirúrgica Prévia (CRM / CABG)</div>
+      <div id="grp-cabg">
+        <div class="opt" onclick="pickR('cb','no',this);togDet('cbDet',false)"><div class="om rd">✓</div><div><div class="ot">Sem CRM / CABG prévia</div></div></div>
+        <div class="opt" onclick="pickR('cb','yes',this);togDet('cbDet',true)"><div class="om rd">✓</div><div><div class="ot">CRM / CABG prévia</div></div></div>
+      </div>
+      <div class="idet" id="cbDet">
+        <div class="fld"><label>Tempo desde a CRM</label>
+          <select class="fs" id="cbTime"><option value="">Selecione</option><option value="lt1m">< 1 mês</option><option value="1m6m">1 – 6 meses</option><option value="gt6m">> 6 meses</option></select>
+        </div>
+      </div>
+
+      <div class="slbl">Biomarcadores Pré-operatórios (se disponíveis)</div>
+      <div class="g3">
+        <div class="fld"><label>NT-proBNP</label><select class="fs" id="ntbnp"><option value="nd">Não disponível</option><option value="norm">Normal (<300 pg/mL)</option><option value="hi">Elevado (≥300 pg/mL)</option></select></div>
+        <div class="fld"><label>BNP</label><select class="fs" id="bnp"><option value="nd">Não disponível</option><option value="norm">Normal (<92 pg/mL)</option><option value="hi">Elevado (≥92 pg/mL)</option></select></div>
+        <div class="fld"><label>Troponina hs</label><select class="fs" id="trop"><option value="nd">Não disponível</option><option value="norm">Normal</option><option value="hi">Elevada</option></select></div>
+      </div>
+
+      <div class="slbl">Medicações Cardioativas em Uso</div>
+      <div class="mg" id="grp-med">
+        <div class="opt" onclick="togM('m_bb',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Beta-bloqueador</div><div class="os">Carvedilol, bisoprolol, metoprolol...</div></div></div>
+        <div class="opt" onclick="togM('m_st',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Estatina</div><div class="os">Rosuvastatina, atorvastatina...</div></div></div>
+        <div class="opt" onclick="togM('m_aas',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">AAS / Aspirina</div><div class="os">Qualquer dose</div></div></div>
+        <div class="opt" onclick="togM('m_p2y',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Inibidor P2Y12</div><div class="os">Clopidogrel, ticagrelor, prasugrel</div></div></div>
+        <div class="opt" onclick="togM('m_acg',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Anticoagulante oral</div><div class="os">Warfarina, apixabana, rivaroxabana...</div></div></div>
+        <div class="opt" onclick="togM('m_aar',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Antiarrítmico</div><div class="os">Amiodarona, propafenona, sotalol...</div></div></div>
+        <div class="opt" onclick="togM('m_iea',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">IECA / BRA</div><div class="os">Enalapril, losartana, ramipril...</div></div></div>
+        <div class="opt" onclick="togM('m_dir',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Diurético</div><div class="os">Furosemida, espironolactona, HCTZ...</div></div></div>
+        <div class="opt" onclick="togM('m_nit',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Nitrato</div><div class="os">Mononitrato, dinitrato, patch</div></div></div>
+        <div class="opt" onclick="togM('m_ins',this,'med')"><div class="om sq" style="width:16px;height:16px;font-size:9px">✓</div><div><div class="ot">Insulina</div><div class="os">Qualquer esquema</div></div></div>
+      </div>
+      <div class="fld" style="margin-top:9px"><label>Outras medicações relevantes</label><input type="text" class="fi" id="otherMeds" placeholder="Ex: sacubitril/valsartana, ivabradina, SGLT2i, PCSK9i..."></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- STEP 8: RESULTS -->
+<div class="step" id="step-8">
+  <div id="resultsDiv"></div>
+</div>
+
+</main>
+
+<!-- NAV -->
+<div class="nav-sh"><div class="nav-in">
+  <button class="btn btn-s" id="prevBtn" style="display:none" onclick="goBack()">← Voltar</button>
+  <button class="btn btn-p" id="nextBtn" onclick="goNext()">Começar →</button>
+</div></div>
+
+<!-- PRINT DOCUMENT -->
+<div class="ponly" id="printDoc"></div>
+
+<script>
+/* ===== STATE ===== */
+const S={
+  step:0,hist:[0],
+  name:'',age:'',sex:'',ptId:'',surgeon:'',surgDate:'',cardio:'',crm:'',
+  emergency:null,
+  cond:new Set(),
+  surgCode:'',surgLabel:'',surgRisk:'',surgDet:'',
+  fc:'',
+  rcri:new Set(),
+  co:new Set(),otherCo:'',
+  stent:'',stType:'',stTime:'',
+  cabg:'',cbTime:'',
+  ntbnp:'nd',bnp:'nd',trop:'nd',
+  meds:new Set(),otherMeds:''
+};
+
+const SLABELS=['Início','Dados do Paciente','Urgência Cirúrgica','Condições Cardíacas','Tipo de Cirurgia','Capacidade Funcional','RCRI','Fatores Adicionais','Resultado'];
+const TOTAL=8;
+
+const SRISK={
+  vl_sup:'vl',vl_endo:'vl',vl_cat:'vl',vl_brs:'vl',vl_dnt:'vl',vl_ortm:'vl',vl_tir:'vl',vl_cos:'vl',vl_ginm:'vl',vl_urom:'vl',
+  in_abd:'int',in_tor:'int',in_ortM:'int',in_hn:'int',in_car:'int',in_pro:'int',in_gin:'int',in_ren:'int',in_neu:'int',in_trr:'int',in_evr:'int',
+  hi_aor:'hi',hi_prf:'hi',hi_cau:'hi',hi_pan:'hi',hi_hep:'hi',hi_eso:'hi',hi_trl:'hi',hi_pne:'hi'
+};
+const SLBLS={
+  vl_sup:'Cirurgia superficial / cutânea / ambulatorial',vl_endo:'Endoscopia / Colonoscopia / Broncoscopia',
+  vl_cat:'Catarata / Cirurgia oftalmológica',vl_brs:'Cirurgia de mama',vl_dnt:'Procedimento odontológico / oral',
+  vl_ortm:'Ortopedia menor (mão, pé, tornozelo)',vl_tir:'Cirurgia de tireoide / paratireoide',
+  vl_cos:'Cirurgia cosmética / plástica superficial',vl_ginm:'Ginecologia menor (D&C, laparoscopia diagnóstica)',
+  vl_urom:'Urologia menor (TUR-P, cistoscopia)',
+  in_abd:'Cirurgia intraperitoneal (colecistectomia, colectomia, hérnia)',in_tor:'Cirurgia intratorácica (lobectomia)',
+  in_ortM:'Ortopedia maior (prótese de quadril/joelho, coluna)',in_hn:'Cabeça e pescoço (laringectomia, dissecção cervical)',
+  in_car:'Endarterectomia de carótida eletiva',in_pro:'Prostatectomia / cistectomia',
+  in_gin:'Cirurgia ginecológica maior (histerectomia)',in_ren:'Nefrectomia / cirurgia renal maior',
+  in_neu:'Neurocirurgia (craniotomia eletiva)',in_trr:'Transplante renal',in_evr:'EVAR eletivo',
+  hi_aor:'Cirurgia aórtica aberta / vascular maior',hi_prf:'Cirurgia vascular periférica (bypass, amputação maior)',
+  hi_cau:'Endarterectomia de carótida urgente',hi_pan:'Cirurgia duodenopancreática / Whipple',
+  hi_hep:'Hepatectomia / cirurgia hepática maior',hi_eso:'Esofagectomia',
+  hi_trl:'Transplante hepático / órgão sólido maior',hi_pne:'Pneumonectomia'
+};
+const COLABELS={
+  co_has:'Hipertensão arterial sistêmica',co_dm:'Diabetes mellitus',co_cad:'DAC estabelecida / Angina estável',
+  co_hfc:'Insuficiência cardíaca crônica (compensada)',co_fa:'Fibrilação / flutter atrial crônico',
+  co_dap:'Doença arterial periférica',co_drc:'Doença renal crônica',co_dpoc:'DPOC / Asma brônquica',
+  co_avc:'AVC / AIT prévio',co_ob:'Obesidade (IMC ≥30)',co_tab:'Tabagismo ativo',
+  co_osa:'Apneia obstrutiva do sono',co_ani:'Anemia',co_mp:'Dispositivo eletrônico cardíaco (MP/CDI)'
+};
+const MEDLABELS={
+  m_bb:'Beta-bloqueador (carvedilol, bisoprolol, metoprolol...)',
+  m_st:'Estatina (rosuvastatina, atorvastatina...)',
+  m_aas:'AAS / Aspirina',
+  m_p2y:'Inibidor P2Y12 (clopidogrel, ticagrelor, prasugrel)',
+  m_acg:'Anticoagulante oral (warfarina, apixabana, rivaroxabana, dabigatrana)',
+  m_aar:'Antiarrítmico (amiodarona, propafenona, sotalol...)',
+  m_iea:'IECA / BRA (enalapril, losartana, ramipril...)',
+  m_dir:'Diurético (furosemida, espironolactona, HCTZ...)',
+  m_nit:'Nitrato (mononitrato, dinitrato, patch transdérmico)',
+  m_ins:'Insulina (qualquer esquema)'
+};
+
+/* ===== PROGRESS ===== */
+function updPrg(){
+  const n=S.step,p=Math.round((n/TOTAL)*100);
+  document.getElementById('prgName').textContent=SLABELS[n]||'';
+  document.getElementById('prgCt').textContent=n+' / '+TOTAL;
+  document.getElementById('prgFill').style.width=p+'%';
+}
+
+/* ===== SHOW STEP ===== */
+function showStep(n){
+  document.querySelectorAll('.step').forEach(e=>e.classList.remove('active'));
+  const el=document.getElementById('step-'+n);
+  if(el)el.classList.add('active');
+  const pb=document.getElementById('prevBtn'),nb=document.getElementById('nextBtn');
+  pb.style.display=n>0?'block':'none';
+  if(n===TOTAL){nb.textContent='🖨️ Imprimir Laudo';nb.onclick=()=>window.print();}
+  else{nb.textContent=n===0?'Começar →':'Próximo →';nb.onclick=goNext;}
+  updPrg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== NAVIGATION LOGIC ===== */
+function nextStep(cur){
+  if(cur===2&&S.emergency===true)return TOTAL;
+  if(cur===3){const crit=['c_acs','c_hf','c_arr','c_vlv'];if(crit.some(c=>S.cond.has(c)))return TOTAL;}
+  if(cur===4&&S.surgRisk==='vl')return 7;
+  if(cur===5&&S.fc==='good')return 7;
+  if(cur===7)return TOTAL;
+  return cur+1;
+}
+
+function collect(n){
+  if(n===1){
+    S.name=v('ptName');S.age=v('ptAge');S.sex=v('ptSex');S.ptId=v('ptId');
+    S.surgeon=v('ptSurgeon');S.surgDate=v('ptSurgDate');S.cardio=v('ptCardio');S.crm=v('ptCRM');
+  }
+  if(n===4){
+    const sel=document.getElementById('surgSel');
+    S.surgCode=sel.value;S.surgLabel=SLBLS[sel.value]||'';
+    S.surgRisk=SRISK[sel.value]||'';S.surgDet=v('surgDet');
+    if(S.surgRisk==='hi'||S.surgRisk==='int'){
+      const o=document.getElementById('opt-rsurg');
+      if(o&&!o.classList.contains('chk')){o.classList.add('chk');S.rcri.add('r_surg');updRCRI();}
+    }
+  }
+  if(n===7){
+    S.stent=S.stent||'';S.stType=v('stType');S.stTime=v('stTime');
+    S.cabg=S.cabg||'';S.cbTime=v('cbTime');
+    S.ntbnp=v('ntbnp');S.bnp=v('bnp');S.trop=v('trop');
+    S.otherCo=v('otherCo');S.otherMeds=v('otherMeds');
+  }
+}
+
+function validate(n){
+  if(n===2&&S.emergency===null){alert('Por favor, indique se a cirurgia é de emergência.');return false;}
+  if(n===3&&S.cond.size===0){alert('Marque pelo menos uma opção (ou "Nenhuma das condições acima").');return false;}
+  if(n===4&&!S.surgCode){alert('Por favor, selecione o tipo de cirurgia.');return false;}
+  if(n===5&&!S.fc){alert('Por favor, selecione a capacidade funcional.');return false;}
+  return true;
+}
+
+function goNext(){
+  if(!validate(S.step))return;
+  collect(S.step);
+  const nx=nextStep(S.step);
+  S.hist.push(nx);S.step=nx;
+  if(S.step===TOTAL)buildResults();
+  showStep(S.step);
+}
+function goBack(){
+  if(S.hist.length>1){S.hist.pop();S.step=S.hist[S.hist.length-1];showStep(S.step);}
+}
+function v(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+
+/* ===== UI INTERACTIONS ===== */
+function pickR(grp,val,el){
+  const p=el.closest('[id^="grp-"]')||el.parentElement;
+  p.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  if(grp==='em')S.emergency=(val==='yes');
+  else if(grp==='fc')S.fc=val;
+  else if(grp==='st')S.stent=val;
+  else if(grp==='cb')S.cabg=val;
+}
+
+function togCond(id,el){
+  if(id==='c_none'){
+    ['c_acs','c_mi60','c_hf','c_arr','c_vlv'].forEach(c=>{
+      S.cond.delete(c);
+      const o=document.querySelector('[onclick*="\''+c+'\'"]')||document.querySelector(`[onclick*='"${c}"']`);
+      if(o){o.classList.remove('chk','dchk');}
+    });
+    el.classList.toggle('chk');
+    el.classList.contains('chk')?S.cond.add('c_none'):S.cond.delete('c_none');
+  }else{
+    const none=document.getElementById('opt-none');
+    if(none){none.classList.remove('chk');}S.cond.delete('c_none');
+    el.classList.toggle('chk');
+    const isDanger=['c_acs','c_hf','c_arr','c_vlv'].includes(id);
+    if(el.classList.contains('chk')){if(isDanger)el.classList.add('dchk');S.cond.add(id);}
+    else{el.classList.remove('dchk');S.cond.delete(id);}
+  }
+}
+
+function togRCRI(id,el){
+  el.classList.toggle('chk');
+  el.classList.contains('chk')?S.rcri.add(id):S.rcri.delete(id);
+  updRCRI();
+}
+
+function togM(id,el,type){
+  el.classList.toggle('chk');
+  const set=type==='co'?S.co:S.meds;
+  el.classList.contains('chk')?set.add(id):set.delete(id);
+}
+
+function togDet(id,open){
+  const d=document.getElementById(id);
+  open?d.classList.add('open'):d.classList.remove('open');
+}
+
+function updRCRI(){
+  const n=S.rcri.size;
+  document.getElementById('rcriN').textContent=n;
+  const cfg=[
+    {c:'tg',t:'Risco Muito Baixo (~0,4% MACE)'},
+    {c:'tg',t:'Risco Baixo (~1,0% MACE)'},
+    {c:'ta',t:'Risco Intermediário (~2,2% MACE)'},
+    {c:'tr',t:'Risco Alto (~5,4–9% MACE)'}
+  ];
+  const i=Math.min(n,3),c=cfg[i];
+  const el=document.getElementById('rcriRisk');
+  el.className='rcri-risk tag '+c.c;
+  el.textContent=c.t;
+}
+
+function onSurg(){
+  const sel=document.getElementById('surgSel'),risk=SRISK[sel.value];
+  const badge=document.getElementById('surg-badge');
+  const cfgs={
+    vl:{c:'al-ok',i:'✅',t:'<strong>Risco Muito Baixo (<1%)</strong> — Avaliação cardiológica adicional geralmente não muda a conduta e não é recomendada de rotina.'},
+    int:{c:'al-warn',i:'⚠️',t:'<strong>Risco Baixo–Intermediário (1–5%)</strong> — A necessidade de investigação adicional depende da capacidade funcional e dos fatores clínicos (RCRI).'},
+    hi:{c:'al-err',i:'🔴',t:'<strong>Risco Alto (>5%)</strong> — Avaliação cardiológica perioperatória detalhada recomendada. Considerar biomarcadores pré-operatórios (NT-proBNP/BNP) e troponina pós-operatória seriada.'}
+  };
+  if(risk&&cfgs[risk]){const c=cfgs[risk];badge.innerHTML=`<div class="al ${c.c}"><span class="al-icon">${c.i}</span><span>${c.t}</span></div>`;badge.style.display='block';}
+  else badge.style.display='none';
+  S.surgCode=sel.value;S.surgRisk=risk||'';S.surgLabel=SLBLS[sel.value]||'';
+}
+
+/* ===== STENT RISK ===== */
+function stentRisk(){
+  if(S.stent!=='yes')return null;
+  const t=S.stTime;
+  if(t==='lt4w')return 'vhi';
+  if(S.stType==='bms'){if(t==='4w3m')return 'hi';if(t==='3m6m')return 'mod';return 'lo';}
+  if(S.stType==='des1'){if(t==='4w3m')return 'vhi';if(t==='3m6m')return 'hi';if(t==='6m12')return 'mod';return 'lo';}
+  if(S.stType==='des2'){if(t==='4w3m')return 'hi';if(t==='3m6m')return 'mod';return 'lo';}
+  return null;
+}
+
+/* ===== HELPERS ===== */
+function fmtD(ds){if(!ds)return'—';const[y,m,d]=ds.split('-');return`${d}/${m}/${y}`;}
+function today(){return fmtD(new Date().toISOString().split('T')[0]);}
+function rcriMACE(n){return['0,4%','1,0%','2,2%','5,4–9%'][Math.min(n,3)];}
+function stTypeLbl(){return{bms:'BMS (metálico)',des1:'DES 1ª geração',des2:'DES 2ª/3ª geração'}[S.stType]||S.stType;}
+function stTimeLbl(){return{'lt4w':'< 4 sem','4w3m':'4 sem – 3 meses','3m6m':'3 – 6 meses','6m12':'6 – 12 meses','gt12':'> 12 meses'}[S.stTime]||'';}
+function cbTimeLbl(){return{'lt1m':'< 1 mês','1m6m':'1 – 6 meses','gt6m':'> 6 meses'}[S.cbTime]||'';}
+function fcLbl(){return{good:'Boa (≥4 METs)',mod:'Moderada (2–3 METs)',poor:'Pobre (<2 METs)',unk:'Desconhecida / incerta'}[S.fc]||'';}
+function sRiskLbl(){return{vl:'Muito Baixo (<1%)',int:'Baixo–Intermediário (1–5%)',hi:'Alto (>5%)'}[S.surgRisk]||'';}
+
+/* ===== ALGORITHM ===== */
+function calcResult(){
+  const rcri=S.rcri.size,sr=stentRisk(),hasCrit=['c_acs','c_hf','c_arr','c_vlv'].some(c=>S.cond.has(c)),mi60=S.cond.has('c_mi60');
+  if(S.emergency===true)return{type:'em',icon:'🚨',title:'Cirurgia de Emergência — Proceder Imediatamente',sub:'O benefício da cirurgia supera o risco cardíaco. Monitorização e otimização perioperatórias são prioritárias.',rcri,sr};
+  if(sr==='vhi')return{type:'po',icon:'🛑',title:'Adiar Cirurgia — Stent Coronariano Muito Recente',sub:'Risco proibitivo de trombose de stent com interrupção precoce de antiagregação dupla. Aguardar período mínimo de segurança.',rcri,sr};
+  if(hasCrit)return{type:'po',icon:'🛑',title:'Adiar Cirurgia — Condição Cardíaca Ativa',sub:'Existem condições cardíacas ativas que devem ser estabilizadas antes de qualquer cirurgia eletiva.',rcri,sr};
+  if(S.surgRisk==='vl')return{type:'pr',icon:'✅',title:'Proceder com a Cirurgia',sub:'Risco cirúrgico muito baixo (<1%). Testes cardiológicos adicionais não são recomendados de rotina.',rcri,sr};
+  if(S.fc==='good'){
+    let r={type:'pr',icon:'✅',title:'Proceder com a Cirurgia',sub:'Boa capacidade funcional (≥4 METs). Risco perioperatório geralmente baixo.',rcri,sr};
+    if(mi60){r.type='ca';r.icon='⚠️';r.title='Proceder com Cautela — IAM Recente';r.sub='IAM entre 30–60 dias. Risco de reinfarção perioperatória elevado. Monitorização intensificada mandatória.';}
+    if(sr==='hi'){r.type='ca';r.icon='⚠️';r.title='Proceder com Cautela — Stent Recente';}
+    return r;
+  }
+  if(rcri<=1){
+    let r={type:'pr',icon:'✅',title:'Proceder com a Cirurgia',sub:'RCRI ≤1 — Baixo risco cardíaco. Testes adicionais geralmente não alteram a conduta.',rcri,sr};
+    if(mi60){r.type='ca';r.icon='⚠️';r.title='Proceder com Cautela — IAM Recente';}
+    return r;
+  }
+  return{type:'ca',icon:'⚠️',title:'Considerar Investigação Adicional',sub:'RCRI ≥2 com capacidade funcional limitada / desconhecida. Testes não-invasivos podem modificar o manejo.',rcri,sr};
+}
+
+/* ===== BUILD RESULTS (SCREEN) ===== */
+function buildResults(){
+  const res=calcResult(),rcri=res.rcri,sr=res.sr,mi60=S.cond.has('c_mi60');
+  const coList=[...S.co].map(c=>COLABELS[c]).filter(Boolean);if(S.otherCo)coList.push(S.otherCo);
+  const medList=[...S.meds].map(m=>MEDLABELS[m]).filter(Boolean);if(S.otherMeds)medList.push(S.otherMeds);
+  const rbClass={em:'rb-p',ca:'rb-a',po:'rb-r',pr:'rb-g'}[res.type]||'rb-g';
+  const maceRisk=rcriMACE(rcri);
+
+  let h=`<div class="rb ${rbClass}"><div class="ri">${res.icon}</div><h2>${res.title}</h2><p>${res.sub}</p></div>`;
+
+  // Summary
+  h+=`<div class="rs"><div class="rst">📋 Resumo da Avaliação</div>`;
+  if(S.name)h+=ri(`<strong>Paciente:</strong> ${S.name}${S.age?', '+S.age+' anos':''}${S.sex==='M'?', masculino':S.sex==='F'?', feminino':''}`);
+  h+=ri(`<strong>Data:</strong> ${today()}`);
+  if(S.surgLabel)h+=ri(`<strong>Cirurgia:</strong> ${S.surgLabel}${S.surgDet?' — '+S.surgDet:''}`);
+  if(S.surgRisk)h+=ri(`<strong>Risco cirúrgico:</strong> <span class="tag ${S.surgRisk==='vl'?'tg':S.surgRisk==='int'?'ta':'tr'}">${sRiskLbl()}</span>`);
+  if(S.fc&&!S.emergency)h+=ri(`<strong>Capacidade funcional:</strong> ${fcLbl()}`);
+  if(!S.emergency&&S.surgRisk!=='vl')h+=ri(`<strong>RCRI:</strong> ${rcri}/6 pts — risco MACE estimado: <strong>${maceRisk}</strong>`);
+  const condNms={c_acs:'SCA instável',c_mi60:'IAM recente (30–60d)',c_hf:'IC descompensada',c_arr:'Arritmia significativa',c_vlv:'Doença valvar grave'};
+  const actC=[...S.cond].map(c=>condNms[c]).filter(Boolean);
+  if(actC.length)h+=ri(`<strong>Condições ativas:</strong> ${actC.join(' · ')}`,'r');
+  h+=`</div>`;
+
+  // Main recommendation
+  h+=`<div class="rs"><div class="rst">🎯 Recomendação Principal</div>`;
+  if(res.type==='em'){
+    h+=ri('Proceder imediatamente. O risco cardíaco não contraindicado em emergência.','g');
+    h+=ri('Comunicar risco cardiovascular à equipe anestésica e cirúrgica.');
+    h+=ri('Iniciar monitorização: ECG contínuo, troponina pré e pós-operatória.');
+  }else if(res.type==='po'){
+    h+=ri('Adiar a cirurgia eletiva até avaliação e estabilização cardiológica.','r');
+    h+=ri('Encaminhar ao cardiologista para tratamento da condição ativa identificada.','r');
+    if(S.cond.has('c_acs'))h+=`<div class="al al-err"><span class="al-icon">🔴</span><span><strong>SCA:</strong> Tratamento imediato (internação, anticoagulação, coronariografia). Aguardar ≥60 dias após IAM e ≥30 dias após revascularização percutânea antes de cirurgia eletiva.</span></div>`;
+    if(S.cond.has('c_hf'))h+=`<div class="al al-err"><span class="al-icon">🔴</span><span><strong>IC descompensada:</strong> Estabilização com diuréticos, vasodilatadores. Cirurgia eletiva apenas com IC compensada (CF I-II NYHA).</span></div>`;
+    if(S.cond.has('c_arr'))h+=`<div class="al al-err"><span class="al-icon">🔴</span><span><strong>Arritmia:</strong> Controle de frequência/ritmo. MP temporário/definitivo se indicado. Somente após controle adequado.</span></div>`;
+    if(S.cond.has('c_vlv'))h+=`<div class="al al-err"><span class="al-icon">🔴</span><span><strong>Doença valvar grave:</strong> Avaliar TAVI (EA grave) ou valvoplastia mitral (EM grave) antes da cirurgia não cardíaca quando clinicamente viável.</span></div>`;
+    if(sr==='vhi')h+=`<div class="al al-err"><span class="al-icon">🔴</span><span><strong>Stent muito recente:</strong> BMS: aguardar ≥4 semanas. DES moderno: aguardar ≥3 meses (idealmente 6 meses). Discutir com intervencionista.</span></div>`;
+  }else if(res.type==='pr'){
+    h+=ri('Cirurgia pode ser realizada. Risco cardíaco dentro de limites aceitáveis.','g');
+    h+=ri('Testes cardiológicos adicionais não são recomendados de rotina — não alteram a conduta.');
+    if(mi60)h+=`<div class="al al-warn"><span class="al-icon">⚠️</span><span><strong>IAM recente (30–60 dias):</strong> Monitorização cardíaca intensificada é mandatória. Manter aspirina.</span></div>`;
+  }else{
+    h+=ri('Considerar testes não-invasivos adicionais SE os resultados modificariam a conduta.','a');
+    h+=ri('Opções: ECO com dobutamina · Cintilografia miocárdica (adenosina/dipiridamol).','a');
+    h+=ri('Sem isquemia significativa → proceder. Isquemia extensa → considerar revascularização antes.');
+    h+=ri('Comunicar risco ao paciente, cirurgião e anestesiologista.');
+  }
+  h+=`</div>`;
+
+  // Testing
+  h+=`<div class="rs"><div class="rst">🔬 Exames Complementares Recomendados</div>`;
+  if(S.surgRisk==='hi')h+=ri('NT-proBNP ou BNP pré-operatório — RECOMENDADO (Classe I, ESC 2022) para cirurgia de alto risco. ≥300 pg/mL ou BNP ≥92 pg/mL indica risco aumentado.');
+  else if(S.surgRisk==='int'||rcri>=2)h+=ri('NT-proBNP ou BNP pré-operatório — CONSIDERAR (Classe IIa, ESC 2022) em risco intermediário com fatores clínicos.');
+  if(S.ntbnp==='hi'||S.bnp==='hi')h+=`<div class="al al-warn"><span class="al-icon">⚠️</span><span>Peptídeo natriurético elevado — troponina seriada pós-operatória nos dias 1, 2 e 3 recomendada.</span></div>`;
+  if(S.trop==='hi')h+=`<div class="al al-err"><span class="al-icon">🔴</span><span>Troponina hs elevada pré-op — investigar causa antes de cirurgia eletiva. Risco cardiovascular aumentado.</span></div>`;
+  if(S.surgRisk!=='vl')h+=ri('ECG de 12 derivações pré-operatório — recomendado em ≥65 anos ou com doença cardiovascular conhecida.');
+  if(S.surgRisk==='hi')h+=ri('Troponina hs pós-operatória dias 1, 2 e 3 — para detecção de MINS (Classe I, ESC 2022).');
+  if(res.type==='ca')h+=ri('Ecocardiograma transtorácico — se suspeita de disfunção ventricular ou doença valvar não caracterizada.');
+  h+=`</div>`;
+
+  // Medications
+  h+=`<div class="rs"><div class="rst">💊 Orientações Farmacológicas Perioperatórias</div>`;
+  if(S.meds.has('m_bb'))h+=ri('<strong>Beta-bloqueador:</strong> MANTER (Classe I). Interrupção abrupta causa risco de isquemia/IAM.','g');
+  else h+=ri('<strong>Beta-bloqueador:</strong> Não iniciar ≤24h antes da cirurgia. Se indicado eletivamente, iniciar semanas antes para titulação.','a');
+  if(S.meds.has('m_st'))h+=ri('<strong>Estatina:</strong> MANTER (Classe I). Pode ser administrada no dia da cirurgia.','g');
+  else if(S.surgRisk==='hi')h+=ri('<strong>Estatina:</strong> Considerar iniciar em cirurgia vascular de alto risco (Classe IIa — ESC/ACC).','a');
+  if(S.meds.has('m_aas')&&S.meds.has('m_p2y'))h+=ri('<strong>DAPT (AAS + P2Y12):</strong> Não suspender ambos. Manter AAS se possível. Suspender P2Y12: ticagrelor 3–5d · clopidogrel 5–7d · prasugrel 7–10d antes de cirurgia com alto risco hemorrágico. Em cirurgia de baixo risco hemorrágico: manter DAPT.','a');
+  else if(S.meds.has('m_aas'))h+=ri('<strong>AAS:</strong> Manter em pacientes com indicação cardiovascular estabelecida (DAC, stent, AVC isquêmico). Suspender 7–10 dias antes apenas em neurocirurgia ou cirurgia com muito alto risco hemorrágico.');
+  else h+=ri('<strong>AAS:</strong> Não iniciar de rotina sem indicação cardiovascular estabelecida (POISE-2 — sem benefício, aumenta sangramento).');
+  if(S.meds.has('m_acg'))h+=ri('<strong>Anticoagulante oral:</strong> Avaliar risco trombótico × hemorrágico. Warfarina: suspender 5 dias (INR <1,5 no dia). NOACs: apixabana/rivaroxabana 24–48h (baixo risco) ou 48–72h (alto); dabigatrana 48–96h. "Bridging" com HBPM apenas em prótese valvar mecânica ou TEV recente (<3 meses).','a');
+  if(S.meds.has('m_iea'))h+=ri('<strong>IECA/BRA:</strong> Considerar omitir no dia de cirurgia de grande porte para evitar hipotensão intraoperatória grave. Reiniciar no pós-op quando estabilidade hemodinâmica confirmada.');
+  if(S.meds.has('m_dir'))h+=ri('<strong>Diurético:</strong> Omitir no dia da cirurgia. Avaliar estado volêmico. Reiniciar com via oral e estabilidade hemodinâmica.');
+  h+=`</div>`;
+
+  // Stent
+  if(S.stent==='yes'){
+    const sl={vhi:'tag tr — Muito Alto: contraindicado suspender DAPT',hi:'tag tr — Alto: avaliar urgência da cirurgia',mod:'tag ta — Moderado: avaliar risco/benefício',lo:'tag tg — Baixo residual: geralmente seguro manter AAS'};
+    h+=`<div class="rs"><div class="rst">💉 Stent Coronariano — Orientações</div>`;
+    h+=ri(`Tipo: <strong>${stTypeLbl()}</strong> · Implantado há: <strong>${stTimeLbl()}</strong> · Risco: <span class="tag ${sr==='vhi'||sr==='hi'?'tr':sr==='mod'?'ta':'tg'}">${sr==='vhi'?'Muito Alto':sr==='hi'?'Alto':sr==='mod'?'Moderado':'Baixo residual'}</span>`);
+    h+=ri('BMS: aguardar ≥4 semanas com DAPT (idealmente 6 semanas). Contraindicado suspender antes de 4 semanas.');
+    h+=ri('DES 2ª/3ª geração: aguardar ≥3 meses (idealmente 6 meses). Após 12 meses, risco de trombose reduzido.');
+    h+=ri('Cirurgia inadiável com stent recente: manter AAS. Reiniciar P2Y12 em 24–48h do pós-op assim que hemostasia segura.');
+    h+=`</div>`;
+  }
+
+  // Monitoring
+  h+=`<div class="rs"><div class="rst">📡 Monitorização e Cuidados Perioperatórios</div>`;
+  if(S.surgRisk==='hi'||rcri>=2){
+    h+=ri('ECG contínuo intraoperatório com análise do segmento ST.');
+    h+=ri('Troponina hs pós-operatória: dias 1, 2 e 3 (detecção de MINS).');
+    if(S.surgRisk==='hi')h+=ri('Considerar monitorização hemodinâmica invasiva (cateter arterial) em cirurgia vascular de alto risco.');
+  }
+  h+=ri('Manter PAM >65 mmHg; evitar hipotensão sustentada >10 min.');
+  h+=ri('Evitar taquicardia — FC alvo 60–80 bpm em pacientes com risco isquêmico.');
+  h+=ri('Prevenção de hipotermia perioperatória (associada a eventos isquêmicos).');
+  h+=ri('Controle glicêmico: alvo <180 mg/dL no intra e pós-operatório imediato.');
+  h+=ri('Transfusão: considerar se Hb <8 g/dL (DAC) ou <7 g/dL (sem DAC, estável hemodinamicamente).');
+  if(S.co.has('co_osa'))h+=ri('Apneia do sono: alertar anestesiologista. Preferir anestesia regional. CPAP pós-operatório.','a');
+  if(S.co.has('co_mp'))h+=ri('Marcapasso / CDI: programar para modo assíncrono se eletrocautério. Contato com serviço de marcapassos.','a');
+  h+=`</div>`;
+
+  // Guidelines
+  h+=`<div class="rs"><div class="rst">📚 Referências</div>
+    <div class="ri2" style="font-size:.76rem"><div class="rd2"></div><div>Fleisher LA et al. <em>2022 ACC/AHA Guideline on Perioperative Cardiovascular Management for Noncardiac Surgery.</em> JACC 2022;79:e21-e129.</div></div>
+    <div class="ri2" style="font-size:.76rem"><div class="rd2"></div><div>Halvorsen S et al. <em>2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery.</em> Eur Heart J 2022;43:3826-3924.</div></div>
+    <div class="ri2" style="font-size:.76rem"><div class="rd2"></div><div>Lee TH et al. <em>Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery.</em> Circulation 1999;100:1043-1049.</div></div>
+  </div>`;
+
+  h+=`<button class="print-btn-main" onclick="window.print()">🖨️ Imprimir / Salvar como PDF</button>`;
+
+  document.getElementById('resultsDiv').innerHTML=h;
+  buildPrint(res,sr,rcri,maceRisk,coList,medList);
+}
+
+function ri(t,c){const dc=c==='r'?'rd-r':c==='g'?'rd-g':c==='a'?'rd-a':'';return`<div class="ri2"><div class="rd2 ${dc}"></div><div>${t}</div></div>`;}
+
+/* ===== BUILD PRINT DOCUMENT ===== */
+function buildPrint(res,sr,rcri,maceRisk,coList,medList){
+  const condNms={c_acs:'Síndrome coronariana aguda instável (≤30 dias)',c_mi60:'IAM recente (30–60 dias)',c_hf:'IC descompensada (CF IV NYHA)',c_arr:'Arritmia significativa (BAV 3º grau / TSV não controlada / TV sintomática)',c_vlv:'Doença valvar grave sintomática (EA / EM grave)'};
+  const actC=[...S.cond].map(c=>condNms[c]).filter(Boolean);
+  const rskC={em:'rsk-p',ca:'rsk-a',po:'rsk-r',pr:'rsk-g'}[res.type]||'rsk-g';
+  const rskT={em:'CIRURGIA DE EMERGÊNCIA — Proceder Imediatamente',ca:'CAUTELA — Considerar Investigação Cardiológica Adicional',po:'NÃO APTO PARA CIRURGIA ELETIVA — Adiar e Tratar Condição Ativa',pr:'APTO — Baixo Risco Cardíaco Perioperatório'}[res.type]||'';
+
+  /* ---- Anesthesiologist alerts ---- */
+  let aa='';
+  if(res.type==='po'||res.type==='em')aa+=`<div class="pa pa-r"><strong>⚠️ ${res.title}:</strong> ${res.sub}</div>`;
+  aa+=S.meds.has('m_bb')?`<div class="pa pa-g">✅ <strong>Beta-bloqueador:</strong> MANTER. Não interromper no perioperatório — risco de rebote isquêmico/IAM se suspenso abruptamente.</div>`:`<div class="pa pa-b">ℹ️ <strong>Beta-bloqueador:</strong> Paciente não em uso. NÃO iniciar de nova ≤24h antes da cirurgia.</div>`;
+  if(S.meds.has('m_aas')&&S.meds.has('m_p2y'))aa+=`<div class="pa pa-r">🔴 <strong>DAPT (AAS + P2Y12):</strong> Avaliar risco hemorrágico × trombótico. NÃO suspender ambos simultaneamente. Manter AAS se possível. Suspender P2Y12: ticagrelor 3–5 dias · clopidogrel 5–7 dias · prasugrel 7–10 dias antes de cirurgia eletiva com alto risco hemorrágico.</div>`;
+  else if(S.meds.has('m_aas'))aa+=`<div class="pa pa-b">ℹ️ <strong>AAS:</strong> Manter na maioria dos procedimentos (indicação cardiovascular estabelecida).</div>`;
+  if(S.meds.has('m_acg'))aa+=`<div class="pa pa-r">🔴 <strong>Anticoagulante Oral:</strong> Protocolo de suspensão obrigatório. Warfarina: suspender 5 dias (INR <1,5 no dia). NOACs: apixabana/rivaroxabana 24–48h (baixo risco) ou 48–72h (alto risco); dabigatrana 48–96h conforme CrCl. "Bridging" com HBPM: apenas em prótese valvar mecânica ou TEV <3 meses.</div>`;
+  if(S.meds.has('m_iea'))aa+=`<div class="pa pa-a">⚠️ <strong>IECA / BRA:</strong> Considerar omitir no dia de cirurgia de grande porte para prevenir hipotensão intraoperatória grave.</div>`;
+  if(S.meds.has('m_dir'))aa+=`<div class="pa pa-a">⚠️ <strong>Diurético:</strong> Omitir no dia da cirurgia. Avaliar estado volêmico pré-operatório.</div>`;
+  if(S.stent==='yes'){
+    const stLabels={vhi:'MUITO ALTO — NÃO interromper DAPT. Risco proibitivo de trombose de stent.',hi:'ALTO — Manter AAS obrigatoriamente. Suspender P2Y12 somente se absolutamente necessário e reiniciar nas primeiras 24–48h.',mod:'MODERADO — Discutir conduta com intervencionista.',lo:'BAIXO RESIDUAL — Cirurgia geralmente segura com AAS mantido.'};
+    aa+=`<div class="pa ${sr==='vhi'||sr==='hi'?'pa-r':sr==='mod'?'pa-a':'pa-g'}">💉 <strong>Stent Coronariano (${stTypeLbl()}, ${stTimeLbl()}):</strong> Risco de trombose: ${stLabels[sr]||'Avaliar individualmente.'}</div>`;
+  }
+  if(S.ntbnp==='hi'||S.bnp==='hi')aa+=`<div class="pa pa-a">⚠️ <strong>Peptídeo Natriurético Elevado:</strong> Monitorização cardíaca intensificada. Troponina hs pós-operatória nos dias 1, 2 e 3.</div>`;
+  if(S.trop==='hi')aa+=`<div class="pa pa-r">🔴 <strong>Troponina hs Pré-op Elevada:</strong> Risco cardiovascular aumentado. Monitorização cardíaca rigorosa durante e após a cirurgia.</div>`;
+  if(S.co.has('co_osa'))aa+=`<div class="pa pa-a">⚠️ <strong>Apneia Obstrutiva do Sono:</strong> Preferir anestesia regional quando viável. Monitorização rigorosa na extubação. CPAP no pós-operatório imediato.</div>`;
+  if(S.co.has('co_mp'))aa+=`<div class="pa pa-b">ℹ️ <strong>Dispositivo Eletrônico Cardíaco (MP/CDI):</strong> Programar para modo assíncrono se eletrocautério será utilizado. Contato prévio com serviço de marcapassos recomendado.</div>`;
+
+  /* ---- Monitoring items ---- */
+  let mon='';
+  if(S.surgRisk==='hi'||rcri>=2){
+    mon+=`<div class="pitem"><span class="pb">•</span><div>ECG contínuo intraoperatório com análise do segmento ST</div></div>`;
+    mon+=`<div class="pitem"><span class="pb">•</span><div>Troponina hs pós-operatória nos dias 1, 2 e 3 (detecção de MINS)</div></div>`;
+    if(S.surgRisk==='hi')mon+=`<div class="pitem"><span class="pb">•</span><div>Considerar monitorização hemodinâmica invasiva (cateter arterial) em cirurgia vascular de alto risco ou FE muito reduzida</div></div>`;
+  }
+  mon+=`<div class="pitem"><span class="pb">•</span><div>Manter PAM >65 mmHg; usar vasopressores (fenilefrina / noradrenalina) precocemente se PAM <65 mmHg por >10 min</div></div>`;
+  mon+=`<div class="pitem"><span class="pb">•</span><div>Evitar taquicardia — FC-alvo 60–80 bpm em pacientes com risco isquêmico</div></div>`;
+  mon+=`<div class="pitem"><span class="pb">•</span><div>Prevenção ativa de hipotermia perioperatória (aquecimento ativo de membros e tronco)</div></div>`;
+  mon+=`<div class="pitem"><span class="pb">•</span><div>Controle glicêmico — alvo <180 mg/dL no intra e pós-operatório imediato</div></div>`;
+  mon+=`<div class="pitem"><span class="pb">•</span><div>Transfusão: considerar se Hb <8 g/dL (DAC) ou <7 g/dL (sem DAC, estável)</div></div>`;
+  if(S.surgRisk==='hi')mon+=`<div class="pitem"><span class="pb">•</span><div>Analgesia multimodal — reduzir uso de opioides; preferir AINE se não contraindicado; considerar anestesia regional adjuvante</div></div>`;
+
+  /* ---- Build full print HTML ---- */
+  const html=`<div class="pdoc">
+  <div class="p-hdr">
+    <div class="p-hdr-l">
+      <div class="ph-t">🫀 Avaliação Cardiológica Pré-Operatória</div>
+      <div class="ph-s">Cirurgia Não Cardíaca · ACC/AHA 2022 · ESC 2022</div>
+    </div>
+    <div class="p-hdr-r">
+      Data da avaliação: ${today()}<br>
+      ${S.cardio?'Cardiologista: '+S.cardio+'<br>':''}
+      ${S.crm||''}
+    </div>
+  </div>
+
+  <div class="p-title">
+    <h1>PARECER CARDIOLÓGICO PRÉ-OPERATÓRIO</h1>
+    <p>Estratificação de Risco Cardiovascular para Cirurgia Não Cardíaca</p>
+  </div>
+
+  <!-- Identificação -->
+  <div class="pbox">
+    <div class="pbox-h">Identificação do Paciente</div>
+    <div class="pbox-b">
+      <div class="pg2">
+        <div>
+          <div class="pr"><div class="prl">Paciente:</div><div class="prv"><strong>${S.name||'—'}</strong></div></div>
+          <div class="pr"><div class="prl">Idade / Sexo:</div><div class="prv">${S.age?S.age+' anos':'—'}${S.sex?', '+(S.sex==='M'?'Masculino':'Feminino'):''}</div></div>
+          <div class="pr"><div class="prl">Prontuário / RG:</div><div class="prv">${S.ptId||'—'}</div></div>
+        </div>
+        <div>
+          <div class="pr"><div class="prl">Cirurgia prevista:</div><div class="prv"><strong>${S.surgLabel||'—'}</strong></div></div>
+          ${S.surgDet?`<div class="pr"><div class="prl">Detalhamento:</div><div class="prv">${S.surgDet}</div></div>`:''}
+          <div class="pr"><div class="prl">Data prevista:</div><div class="prv">${fmtD(S.surgDate)}</div></div>
+          <div class="pr"><div class="prl">Cirurgião:</div><div class="prv">${S.surgeon||'—'}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusão -->
+  <div class="psec">
+    <div class="psec-t">Conclusão e Estratificação de Risco</div>
+    <div style="text-align:center;margin:7pt 0"><div class="rsk-badge ${rskC}">${rskT}</div></div>
+    <div class="pg2" style="margin-top:9pt">
+      <div>
+        <div class="pr"><div class="prl">Risco cirúrgico:</div><div class="prv"><strong>${sRiskLbl()||'—'}</strong></div></div>
+        <div class="pr"><div class="prl">Capacidade funcional:</div><div class="prv">${fcLbl()||'—'}</div></div>
+        ${S.stent==='yes'?`<div class="pr"><div class="prl">Stent coronariano:</div><div class="prv">${stTypeLbl()}, ${stTimeLbl()}</div></div>`:''}
+        ${S.cabg==='yes'?`<div class="pr"><div class="prl">CRM/CABG prévia:</div><div class="prv">${cbTimeLbl()}</div></div>`:''}
+      </div>
+      <div>
+        ${!S.emergency&&S.surgRisk!=='vl'?`<div class="pr"><div class="prl">RCRI:</div><div class="prv"><strong>${rcri} / 6 pontos</strong></div></div><div class="pr"><div class="prl">Risco MACE estimado:</div><div class="prv"><strong>${maceRisk}</strong></div></div>`:''}
+        ${S.ntbnp!=='nd'?`<div class="pr"><div class="prl">NT-proBNP:</div><div class="prv">${S.ntbnp==='norm'?'Normal (<300 pg/mL)':'Elevado (≥300 pg/mL) ⚠️'}</div></div>`:''}
+        ${S.bnp!=='nd'?`<div class="pr"><div class="prl">BNP:</div><div class="prv">${S.bnp==='norm'?'Normal (<92 pg/mL)':'Elevado (≥92 pg/mL) ⚠️'}</div></div>`:''}
+        ${S.trop!=='nd'?`<div class="pr"><div class="prl">Troponina hs:</div><div class="prv">${S.trop==='norm'?'Normal':'Elevada 🔴'}</div></div>`:''}
+      </div>
+    </div>
+    ${actC.length?`<div style="margin-top:5pt"><strong>Condições cardíacas ativas:</strong> ${actC.join(' · ')}</div>`:''}
+  </div>
+
+  <!-- Comorbidades -->
+  ${coList.length?`<div class="psec">
+    <div class="psec-t">Comorbidades e Antecedentes Relevantes</div>
+    ${coList.map(c=>`<div class="pitem"><span class="pb">•</span><div>${c}</div></div>`).join('')}
+  </div>`:''}
+
+  <!-- Medicações -->
+  ${medList.length?`<div class="psec">
+    <div class="psec-t">Medicações Cardioativas em Uso</div>
+    ${medList.map(m=>`<div class="pitem"><span class="pb">•</span><div>${m}</div></div>`).join('')}
+  </div>`:''}
+
+  <!-- Anestesiologista -->
+  <div class="panest">
+    <h3>📋 Orientações para o Anestesiologista</h3>
+    ${aa}
+    <div style="margin-top:8pt">
+      <strong style="font-size:9pt">Monitorização e Cuidados Perioperatórios Recomendados:</strong>
+      <div style="margin-top:4pt">${mon}</div>
+    </div>
+  </div>
+
+  <!-- Recomendações pós-op -->
+  <div class="psec">
+    <div class="psec-t">Recomendações Pós-operatórias</div>
+    <div class="pitem"><span class="pb">•</span><div>Retorno ao cardiologista em caso de sintomas cardíacos pós-operatórios (dor torácica, dispneia, palpitações, síncope).</div></div>
+    ${S.surgRisk==='hi'?'<div class="pitem"><span class="pb">•</span><div>Encaminhar resultado de troponina pós-operatória para avaliação cardiológica.</div></div>':''}
+    <div class="pitem"><span class="pb">•</span><div>Reiniciar medicações cardioativas orais tão logo via oral disponível e estabilidade hemodinâmica confirmada.</div></div>
+    <div class="pitem"><span class="pb">•</span><div>Consulta cardiológica de acompanhamento pós-operatório a ser agendada conforme evolução clínica.</div></div>
+  </div>
+
+  <!-- Assinatura -->
+  <div class="psig">
+    <div class="psig-b">
+      <div class="psig-l"></div>
+      <div class="psig-t">${S.cardio||'Cardiologista Responsável'}<br>${S.crm||''}</div>
+    </div>
+    <div class="psig-b">
+      <div class="psig-l"></div>
+      <div class="psig-t">Local e Data<br>${today()}</div>
+    </div>
+    <div class="psig-b">
+      <div class="psig-l"></div>
+      <div class="psig-t">Anestesiologista / Médico Assistente<br>&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="pfooter">
+    Diretrizes: ACC/AHA 2022 (Fleisher LA et al., JACC 2022;79:e21-e129) · ESC 2022 (Halvorsen S et al., Eur Heart J 2022;43:3826-3924) · RCRI: Lee TH et al., Circulation 1999;100:1043-1049<br>
+    <em>Esta avaliação é auxiliar à decisão clínica. O julgamento médico individualizado e o contexto clínico completo do paciente sempre prevalecem sobre resultados automatizados.</em>
+  </div>
+</div>`;
+
+  document.getElementById('printDoc').innerHTML=html;
+}
+
+/* ===== INIT ===== */
+showStep(0);
+</script>
+</body>
+</html>
